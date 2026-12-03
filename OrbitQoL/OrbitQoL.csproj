@@ -1,15 +1,10 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="..\packages\KSPBuildTools.0.0.2\build\KSPBuildTools.props"
-    Condition="Exists('..\packages\KSPBuildTools.0.0.2\build\KSPBuildTools.props')" />
-  <Import Project="..\packages\KSPBuildTools.0.0.2\build\KSPBuildTools.targets"
-    Condition="Exists('..\packages\KSPBuildTools.0.0.2\build\KSPBuildTools.targets')" />
-  <Import Project="..\packages\JsonPoke.1.2.0\build\JsonPoke.props"
-    Condition="Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.props')" />
-  <Import Project="..\packages\JsonPoke.1.2.0\build\JsonPoke.targets"
-    Condition="Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.targets')" />
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props"
-    Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <Import Project="..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.props" Condition="Exists('..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.props')" />
+  <Import Project="..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.targets" Condition="Exists('..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.targets')" />
+  <Import Project="..\packages\JsonPoke.1.2.0\build\JsonPoke.props" Condition="Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.props')" />
+  <Import Project="..\packages\JsonPoke.1.2.0\build\JsonPoke.targets" Condition="Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.targets')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
@@ -44,13 +39,13 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
   <PropertyGroup>
-    <RepoRootPath>$(MSBuildThisFileDirectory)\..</RepoRootPath>
-    <BinariesOutputRelativePath>GameData/001_DuckweedUtils/$(SolutionName)</BinariesOutputRelativePath>
-    <CKANCompatibleVersions>1.12 1.11 1.10 1.9 1.8</CKANCompatibleVersions>
-    <GenerateKSPAssemblyAttribute>true</GenerateKSPAssemblyAttribute>
-    <GenerateKSPAssemblyDependencyAttributes>true</GenerateKSPAssemblyDependencyAttributes>
+    <KSPBT_ModRoot>$(MSBuildProjectDirectory)/../GameData/001_DuckweedUtils/OrbitQoL/</KSPBT_ModRoot>
+    <KSPBT_CKANCompatibleVersions>1.12 1.11 1.10 1.9 1.8</KSPBT_CKANCompatibleVersions>
+    <KSPBT_GenerateAssemblyAttribute>true</KSPBT_GenerateAssemblyAttribute>
+    <KSPBT_GenerateDependencyAttributes>true</KSPBT_GenerateDependencyAttributes>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="OrbitQoLHarmonyPatchLoader.cs" />
     <Compile Include="OrbitQoLInjector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -58,18 +53,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <KSPVersionFile Include="OrbitQoL.version">
-      <Destination>$(RepoRootPath)/GameData/001_DuckweedUtils/OrbitQoL/OrbitQoL.version</Destination>
-      <URL>https://github.com/jamespglaze/OrbitQoL/releases/latest/download/OrbitQoL.version</URL>
-      <Download>https://github.com/jamespglaze/OrbitQoL/releases/latest</Download>
-    </KSPVersionFile>
-  </ItemGroup>
-  <ItemGroup>
-    <Reference Include="0Harmony, Culture=neutral, PublicKeyToken=null">
-      <HintPath>$(KSPRoot)/GameData/000_Harmony/0Harmony.dll</HintPath>
-      <Private>False</Private>
+    <ModReference Include="0Harmony">
+      <DLLPath>GameData/000_Harmony/0Harmony.dll</DLLPath>
       <CKANIdentifier>Harmony2</CKANIdentifier>
-    </Reference>
+    </ModReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
@@ -78,13 +65,17 @@
         NuGet Package Restore to download them. For more information, see
         http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
-    <Error Condition="!Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.props')"
-      Text="$([System.String]::Format('$(ErrorText)', '..\packages\JsonPoke.1.2.0\build\JsonPoke.props'))" />
-    <Error Condition="!Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.targets')"
-      Text="$([System.String]::Format('$(ErrorText)', '..\packages\JsonPoke.1.2.0\build\JsonPoke.targets'))" />
-    <Error Condition="!Exists('..\packages\KSPBuildTools.0.0.2\build\KSPBuildTools.props')"
-      Text="$([System.String]::Format('$(ErrorText)', '..\packages\KSPBuildTools.0.0.2\build\KSPBuildTools.props'))" />
-    <Error Condition="!Exists('..\packages\KSPBuildTools.0.0.2\build\KSPBuildTools.targets')"
-      Text="$([System.String]::Format('$(ErrorText)', '..\packages\KSPBuildTools.0.0.2\build\KSPBuildTools.targets'))" />
+    <Error Condition="!Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\JsonPoke.1.2.0\build\JsonPoke.props'))" />
+    <Error Condition="!Exists('..\packages\JsonPoke.1.2.0\build\JsonPoke.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\JsonPoke.1.2.0\build\JsonPoke.targets'))" />
+    <Error Condition="!Exists('..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.props'))" />
+    <Error Condition="!Exists('..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\KSP1Retooled.BuildTools.2.0.4\build\KSP1Retooled.BuildTools.targets'))" />
+  </Target>
+  <Target Name="DeployOrbitQoLToKSP" AfterTargets="Build">
+    <PropertyGroup>
+      <KSPModDeployDirectory>$(KSPBT_GameRoot)\GameData\001_DuckweedUtils\OrbitQoL</KSPModDeployDirectory>
+    </PropertyGroup>
+    <MakeDir Directories="$(KSPModDeployDirectory)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(KSPModDeployDirectory)" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(KSPModDeployDirectory)" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
   </Target>
 </Project>

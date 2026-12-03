@@ -2,28 +2,8 @@
   "NAME": "OrbitQoL",
   "URL": "https://github.com/jamespglaze/OrbitQoL/releases/latest/download/OrbitQoL.version",
   "DOWNLOAD": "https://github.com/jamespglaze/OrbitQoL/releases/latest",
-  "VERSION":
-  {
-    "MAJOR": 1,
-    "MINOR": 1,
-    "PATCH": 2
-  },
-  "KSP_VERSION":
-  {
-    "MAJOR": 1,
-    "MINOR": 12,
-    "PATCH": 5
-  },
-  "KSP_VERSION_MIN":
-  {
-  	"MAJOR": 1,
-  	"MINOR": 8,
-	"PATCH": 0
-  },
-  "KSP_VERSION_MAX":
-  {
-    "MAJOR": 1,
-    "MINOR": 12,
-    "PATCH": 99
-  }
+  "VERSION": "1.1.2",
+  "KSP_VERSION": "1.13",
+  "KSP_VERSION_MIN": "1.8",
+  "KSP_VERSION_MAX": "1.13"
 }

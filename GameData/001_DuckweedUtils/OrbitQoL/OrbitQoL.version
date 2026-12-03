@@ -1,0 +1,9 @@
+{
+  "NAME": "OrbitQoL",
+  "URL": "https://github.com/jamespglaze/OrbitQoL/releases/latest/download/OrbitQoL.version",
+  "DOWNLOAD": "https://github.com/jamespglaze/OrbitQoL/releases/latest",
+  "VERSION": "1.1.2",
+  "KSP_VERSION": "1.13",
+  "KSP_VERSION_MIN": "1.8",
+  "KSP_VERSION_MAX": "1.13"
+}

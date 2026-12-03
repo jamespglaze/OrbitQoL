@@ -1,25 +1,9 @@
-﻿using System;
-using UnityEngine;
-using System.Reflection;
-using System.Reflection.Emit;
-using HarmonyLib;
+﻿using HarmonyLib;
 using KSP.UI.Screens.Mapview;
-using System.Collections.Generic;
+using System;
 
 namespace OrbitQoLInjector
 {
-
-    [KSPAddon(KSPAddon.Startup.Instantly, true)]
-    public class OrbitQoLInjector : MonoBehaviour
-    {
-        public void Awake()
-        {
-            Assembly assembly = Assembly.GetExecutingAssembly();
-            Harmony harmony = new Harmony("OrbitQoLInjector");
-            harmony.PatchAll(assembly);
-        }
-    }
-
     [HarmonyPatch(typeof(PatchRendering), "mnEnd_OnUpdateCaption", new Type[] { typeof(MapNode), typeof(MapNode.CaptionData) })]
     public static class mnEnd_OnUpdateCaptionOverride
     {
@@ -46,55 +30,12 @@ namespace OrbitQoLInjector
         }
     }
 
-    [HarmonyPatch(typeof(OrbitTargeter), "DropInvalidTargets")]
-    public static class DropInvalidTargetsOverride
+    [HarmonyPatch(typeof(FlightGlobals), "SetVesselTarget", new Type[] { typeof(ITargetable), typeof(bool) })]
+    public static class SetVesselTargetOverride
     {
-        private static bool Prefix(ref bool __result)
+        private static void Postfix(FlightGlobals __instance, ITargetable tgt, bool overrideInputLock)
         {
-            __result = false;
-            return false;
-        }
-    }
-
-    [HarmonyPatch(typeof(FlightGlobals), "UpdateInformation", new Type[] { typeof(bool) })]
-    public static class UpdateInformationOverride
-    {
-        static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
-        {
-            FieldInfo FlightGlobals_currentMainBody = AccessTools.Field(typeof(FlightGlobals), nameof(FlightGlobals.currentMainBody));
-            MethodInfo FlightGlobals_SetVesselTarget = AccessTools.Method(typeof(FlightGlobals), nameof(FlightGlobals.SetVesselTarget));
-
-            List<CodeInstruction> code = new List<CodeInstruction>(instructions);
-            int numFlightGlobals_currentMainBodysSeen = 0;
-            int numFlightGlobals_SetVesselTargetsSeen = 0;
-            for (int i = 1; i < code.Count; i++)
-            {
-                if (code[i].opcode == OpCodes.Br
-                    && code[i - 1].opcode == OpCodes.Call
-                    && ReferenceEquals(code[i - 1].operand, FlightGlobals_SetVesselTarget))
-                {
-                    numFlightGlobals_SetVesselTargetsSeen++;
-                    if (numFlightGlobals_SetVesselTargetsSeen == 2)
-                    {
-                        for (int j = i; j >= 0; j--)
-                        {
-                            if (code[j].opcode == OpCodes.Ldsfld && ReferenceEquals(code[j].operand, FlightGlobals_currentMainBody))
-                            {
-                                numFlightGlobals_currentMainBodysSeen++;
-                            }
-                            OpCode opcode = code[j].opcode;
-                            code[j].opcode = OpCodes.Nop;
-                            code[j].operand = null;
-                            if (numFlightGlobals_currentMainBodysSeen == 2 && opcode == OpCodes.Ldarg_0)
-                            {
-                                break;
-                            }
-                        }
-                        break;
-                    }
-                }
-            }
-            return code;
+            FlightGlobals.ActiveVessel.patchedConicSolver.UpdateFlightPlan();
         }
     }
 }
