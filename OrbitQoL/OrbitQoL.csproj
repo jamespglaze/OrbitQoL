@@ -45,7 +45,11 @@
     <KSPBT_GenerateDependencyAttributes>true</KSPBT_GenerateDependencyAttributes>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="AddIntegratedManeuver.cs" />
+    <Compile Include="DormandPrince.cs" />
     <Compile Include="OrbitQoLHarmonyPatchLoader.cs" />
+    <Compile Include="IntegratedManuverNode.cs" />
+    <Compile Include="IntegratedManeuverInjector.cs" />
     <Compile Include="OrbitQoLInjector.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
