@@ -34,3 +34,4 @@ using System.Runtime.InteropServices;
 
 [assembly: KSPAssembly("OrbitQoL", 1, 1, 2)]
 [assembly: KSPAssemblyDependency("HarmonyKSP", 1, 0)]
+[assembly: AssemblyMetadata("HotReload", "true")]
